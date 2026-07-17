@@ -1,0 +1,6 @@
+:root { color-scheme: dark; }
+html, body { height: 100%; -webkit-tap-highlight-color: transparent; }
+#player { display: none; }
+input::placeholder { color: #64748b; }
+/* Smooth touch scrolling for overflow regions on iOS */
+.overflow-y-auto { -webkit-overflow-scrolling: touch; }
