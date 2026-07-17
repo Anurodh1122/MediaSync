@@ -5,14 +5,33 @@ per-channel mono streams (FL / FR / FC / BL / BR / SL / SR) and multiple
 phones, tablets and laptops play their assigned channel in clock-synchronized
 lockstep — turning N devices into a distributed speaker array.
 
-```
-┌──────────────┐   REST + WS    ┌──────────────────────────┐   ffmpeg    ┌──────────┐
-│  Browser /   │ ─────────────► │   FastAPI (app/)         │ ──────────► │ cache/   │
-│  iOS Safari  │ ◄─ play/pause ─│   api/  services/  models│             │ *_chN.wav│
-│  Tailwind UI │                │   StaticFiles → web/     │             └──────────┘
-└──────────────┘                └────────────┬─────────────┘
-                                             │
-                                       data/rooms.json
+```mermaid
+flowchart LR
+    Client(["📱 Browser / iOS Safari"])
+
+    subgraph Server["FastAPI service"]
+        API["REST + WebSocket API"]
+        SVC["Services
+        rooms · playback · media"]
+        API --> SVC
+    end
+
+    FFMPEG["ffmpeg / ffprobe"]
+    Cache[("cache/
+    per-channel audio")]
+    Data[("data/
+    rooms.json")]
+
+    SVC -->|encode| FFMPEG --> Cache
+    SVC -->|persist| Data
+
+    Client == "play · pause · seek" ==> API
+    Cache == "channel stream" ==> Client
+
+    classDef client fill:#0891b2,stroke:#22d3ee,color:#fff
+    classDef store fill:#0f172a,stroke:#34d399,color:#e2e8f0
+    class Client client
+    class Cache,Data store
 ```
 
 ---
