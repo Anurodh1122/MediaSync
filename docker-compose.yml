@@ -1,0 +1,19 @@
+services:
+  media-sync:
+    build: .
+    image: media-sync:latest
+    container_name: media-sync
+    restart: unless-stopped
+    ports:
+      - "9482:9482"
+    env_file:
+      - .env
+    volumes:
+      - ./media:/app/media
+      - ./cache:/app/cache
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:9482/healthz').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
