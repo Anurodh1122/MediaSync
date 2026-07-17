@@ -6,4 +6,7 @@ cache/
 data/
 media/*
 !media/.gitkeep
+!media/channel5.1.wav
+!media/channel7.1.wav
+!media/channelStereo.mp3
 .claude/
