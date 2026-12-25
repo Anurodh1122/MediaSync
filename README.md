@@ -93,10 +93,4 @@ mid-session without breaking sync.
 <img src="docs/assets/playback.gif" width="800" alt="Two devices playing in sync, switching channels, clearing cache">
 </p>
 
-**5. Under the hood.** Server-side logs as devices join a room and their
-per-channel streams get served.
-
-<p align="center">
-<img src="docs/assets/backend.gif" width="800" alt="Server logs: devices joining and streaming">
-</p>
 
